@@ -206,7 +206,7 @@ const daytimeMeadow: Theme = {
     lengthScale: 0.85,
     edgeSteps: 2,
   },
-  keyLight: { kind: 'sun', color: '#ffffff', intensity: 1, elevationDeg: 50 },
+  keyLight: { kind: 'sun', color: '#ffdda0', intensity: 1, elevationDeg: 28 },
   surface: { wetness: 0, snowCover: 0, puddleDensity: 0 },
   water: { frozen: false, reflection: '#ffffff', reflectionStrength: 0 },
   emissive: {

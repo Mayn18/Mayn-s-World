@@ -1,0 +1,212 @@
+.pixel-treatment-experiment {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.75rem;
+  overflow: auto;
+  background: var(--c-sky-low);
+  color: var(--c-ink);
+}
+
+.pixel-experiment-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.55rem 1rem;
+  align-items: center;
+  max-width: 90rem;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.pixel-experiment-header h1,
+.pixel-experiment-header p,
+.pixel-experiment-comparison h2,
+.pixel-experiment-comparison p {
+  margin: 0;
+}
+
+.pixel-experiment-header h1 {
+  font-family: var(--font-pixel);
+  font-size: clamp(1.1rem, 2.4vw, 1.7rem);
+  line-height: 1.25;
+}
+
+.pixel-experiment-header p,
+.pixel-experiment-comparison p {
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.pixel-experiment-back,
+.pixel-experiment-themes button,
+.pixel-experiment-views button,
+.pixel-experiment-treatments button {
+  min-height: 40px;
+  padding: 0.45rem 0.75rem;
+  border: 2px solid var(--c-border);
+  border-radius: 0;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font: 600 0.9rem var(--font-pixel);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pixel-experiment-back {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  white-space: nowrap;
+}
+
+.pixel-experiment-themes,
+.pixel-experiment-views,
+.pixel-experiment-treatments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.pixel-experiment-views {
+  justify-self: end;
+}
+
+.pixel-experiment-themes button[aria-pressed='true'],
+.pixel-experiment-views button[aria-pressed='true'],
+.pixel-experiment-treatments button[aria-pressed='true'] {
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+}
+
+.pixel-experiment-back:focus-visible,
+.pixel-experiment-themes button:focus-visible,
+.pixel-experiment-views button:focus-visible,
+.pixel-experiment-treatments button:focus-visible {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 3px;
+}
+
+.pixel-experiment-themes button:disabled,
+.pixel-experiment-views button:disabled,
+.pixel-experiment-treatments button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.pixel-experiment-comparison {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 90rem;
+  min-height: 0;
+  margin: 0 auto;
+}
+
+.pixel-experiment-treatments {
+  justify-content: center;
+}
+
+.pixel-experiment-comparison figure {
+  display: grid;
+  grid-template-rows: auto minmax(15rem, 1fr) auto;
+  gap: 0.4rem;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+}
+
+.pixel-experiment-comparison h2 {
+  font-family: var(--font-pixel);
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.pixel-experiment-canvas-frame {
+  position: relative;
+  min-height: 15rem;
+  overflow: hidden;
+  background: var(--c-sky-mid);
+  box-shadow: 0 0 0 2px var(--c-border);
+}
+
+.pixel-experiment-canvas-frame canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pixel-experiment-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: var(--c-paper);
+  opacity: 0.92;
+  font-family: var(--font-pixel);
+  text-align: center;
+  pointer-events: none;
+}
+
+.pixel-experiment-metrics {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.35rem 0;
+}
+
+.pixel-experiment-metrics p {
+  overflow-wrap: anywhere;
+  font-size: 0.72rem;
+}
+
+.pixel-experiment-metrics-note {
+  opacity: 0.78;
+}
+
+.pixel-experiment-error {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  max-width: 32rem;
+  padding: 0.75rem 1rem;
+  background: var(--c-paper);
+  box-shadow: 0 0 0 2px var(--c-border);
+}
+
+@media (max-width: 760px) {
+  .pixel-treatment-experiment {
+    grid-template-rows: auto auto;
+    align-content: start;
+  }
+
+  .pixel-experiment-header {
+    grid-template-columns: 1fr;
+  }
+
+  .pixel-experiment-back {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+  }
+
+  .pixel-experiment-views {
+    justify-self: start;
+  }
+
+  .pixel-experiment-comparison {
+    grid-template-rows: auto auto;
+    min-height: auto;
+  }
+
+  .pixel-experiment-comparison figure {
+    grid-template-rows: auto auto auto;
+  }
+
+  .pixel-experiment-canvas-frame {
+    height: min(58vh, 30rem);
+  }
+}
