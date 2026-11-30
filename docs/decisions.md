@@ -381,9 +381,10 @@ bounded, so users can move the town out of the viewport.
 
 **Decision:**
 - Render the personal website at `/` and keep the existing town at `/world`. Do not migrate or redesign the town renderer.
-- Use semantic in-page navigation for Home, About, Projects, Blog, Resume and Contact. Keep unavailable owner-specific content explicit as a placeholder rather than inventing biography, posts, resume details or contact information.
+- Give Home, About, Projects, Blog, Resume and Contact their own semantic routes. Keep unavailable owner-specific content explicit as a placeholder rather than inventing biography, posts, resume details or contact information.
 - Add an unobtrusive globe portal linking to `/world`. Use the existing theme variables, self-hosted Pixelify Sans and Press Start 2P, original inline pixel artwork and restrained motion that respects `prefers-reduced-motion`.
+- Add a saved light/dark preference scoped to the personal-site pages; it must not change the town's active theme.
 - Preserve town renderer query flags and hash-based destination selection within `/world`; leave the postponed pixel-treatment experiment untouched.
 
-**Trade-offs:** The section layout establishes the public-site presentation but does not implement project detail pages, blog publishing, resume downloads or a contact form. Those remain Phase 5 content work.
+**Trade-offs:** The personal pages establish the public-site presentation but do not implement project detail pages, blog publishing, resume downloads or a contact form. Those remain Phase 5 content work.
 

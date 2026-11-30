@@ -7,7 +7,7 @@ Reference: https://github.com/Mayn18/Beep-Bot
 Borrow the design philosophy: distinct themed worlds, ambient effects, reusable UI skins and saved preferences. Do not copy code or artwork without checking licenses. The license status of Beep-Bot's code and assets has not yet been checked.
 
 ## Navigation model
-The root page (`/`) uses semantic section navigation for Home, About, Projects, Blog, Resume and Contact. A small globe portal at the bottom-right links to `/world` and clearly signals a separate environment.
+The root page (`/`) and `/about`, `/projects`, `/blog`, `/resume`, and `/contact` are distinct semantic pages. A saved light/dark control applies only to the personal site, not the town. A small globe portal at the bottom-right links to `/world` and clearly signals a separate environment.
 
 The `/world` route opens into the explorable medieval town. Visitors select recognizable locations, objects, signs and landmarks to open website destinations.
 

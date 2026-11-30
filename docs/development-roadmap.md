@@ -103,7 +103,7 @@ Remaining:
 Acceptance: themes change presentation without changing functionality.
 
 ## Phase 5 — Public content
-- The root route (`/`) has a responsive personal-site shell with About, Projects, Blog, Resume and Contact sections; the town remains at `/world`. Owner-specific biography, writing, resume and contact details are intentionally still placeholders.
+- The personal site has separate responsive pages at `/`, `/about`, `/projects`, `/blog`, `/resume` and `/contact`, plus a saved light/dark mode; the town remains at `/world`. Owner-specific biography, writing, resume and contact details are intentionally still placeholders.
 - Home and About.
 - Projects list/detail.
 - Blog list/article pages.

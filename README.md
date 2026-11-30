@@ -1,12 +1,12 @@
 # Mayn's World
 
-A personal website with a cozy, illustrated pixel-art identity. The root route (`/`) has conventional navigation for About, Projects, Blog, Resume and Contact; the medieval town remains a separate, explorable destination at `/world`.
+A personal website with a cozy, illustrated pixel-art identity. Home, About, Projects, Blog, Resume and Contact each have their own route; the medieval town remains a separate, explorable destination at `/world`. The site includes a saved light/dark mode.
 
 The visual direction is inspired by my earlier project, [Beep-Bot](https://github.com/Mayn18/Beep-Bot).
 
 ## Status
 
-Phase 1, in progress. The repository contains a React + TypeScript frontend and a Go `GET /api/health` endpoint, served from one origin. The root page has an accessible personal-site layout and links to the existing public project repositories; About, Blog, Resume and Contact details remain placeholders until real content is ready. The medieval town is preserved at `/world`. A multi-stage Dockerfile builds the production image, and Docker Compose runs the app with PostgreSQL 17 locally. There are no database tables or migrations yet, and nothing is deployed.
+Phase 1, in progress. The repository contains a React + TypeScript frontend and a Go `GET /api/health` endpoint, served from one origin. The personal site has separate routes and links to existing public project repositories; owner-provided About, Blog, Resume and Contact details remain placeholders until real content is ready. The medieval town is preserved at `/world`. A multi-stage Dockerfile builds the production image, and Docker Compose runs the app with PostgreSQL 17 locally. There are no database tables or migrations yet, and nothing is deployed.
 
 ## Technology
 
@@ -49,7 +49,7 @@ go run ./cmd/server        # terminal 1: Go API on http://localhost:8080
 npm run dev:client         # terminal 2: React on http://localhost:5173
 ```
 
-Open http://localhost:5173 for the personal website. Visit http://localhost:5173/world to enter the full-window medieval town; resize it to see the town refit, and move the pointer over the ground to see which tile is under it.
+Open http://localhost:5173 for the personal website. Its navigation opens separate pages at `/about`, `/projects`, `/blog`, `/resume` and `/contact`. Visit http://localhost:5173/world to enter the full-window medieval town.
 
 **Production-like** (one process, one origin):
 

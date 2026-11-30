@@ -25,7 +25,7 @@ Required sections:
 6. Contact form.
 7. GitHub/repository showcase.
 
-The root website has visible, accessible section navigation. The separate `/world` route keeps its destination index and accessible fallback navigation; visitors never need to explore the town to reach website content.
+The root website has visible, accessible navigation to its own Home, About, Projects, Blog, Resume and Contact pages. It supports light and dark modes. The separate `/world` route keeps its destination index and accessible fallback navigation; visitors never need to explore the town to reach website content.
 
 ### Admin experience
 Single administrator only:
