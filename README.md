@@ -1,12 +1,12 @@
 # Mayn's World
 
-A personal website and interactive hub, presented as a cozy, explorable pixel-art world instead of a conventional portfolio. Visitors find the home page, about page, projects, blog, resume, GitHub activity and contact form by exploring the environment. A map and standard navigation are always available, and the optional avatar can be turned off.
+A personal website with a cozy, illustrated pixel-art identity. The root route (`/`) has conventional navigation for About, Projects, Blog, Resume and Contact; the medieval town remains a separate, explorable destination at `/world`.
 
 The visual direction is inspired by my earlier project, [Beep-Bot](https://github.com/Mayn18/Beep-Bot).
 
 ## Status
 
-Phase 1, in progress. The repository contains documentation, GitHub templates and a working application skeleton: a React page that calls a Go `GET /api/health` endpoint, with the Go server also able to serve the built React app from one origin. A multi-stage Dockerfile builds the production image, and Docker Compose runs the app with PostgreSQL 17 locally. The health check reports database connectivity. The home page is a full-window isometric world: a canvas that draws a temporary 32 x 24 tile patch of terrain from the town's map data, with no other page content yet. There are no database tables, migrations or real page content yet, and nothing is deployed.
+Phase 1, in progress. The repository contains a React + TypeScript frontend and a Go `GET /api/health` endpoint, served from one origin. The root page has an accessible personal-site layout and links to the existing public project repositories; About, Blog, Resume and Contact details remain placeholders until real content is ready. The medieval town is preserved at `/world`. A multi-stage Dockerfile builds the production image, and Docker Compose runs the app with PostgreSQL 17 locally. There are no database tables or migrations yet, and nothing is deployed.
 
 ## Technology
 
@@ -26,7 +26,7 @@ cmd/server/        Go program entry point (startup, graceful shutdown)
 internal/config/   environment configuration (PORT, STATIC_DIR)
 internal/handlers/ HTTP handlers, JSON helpers, React app file server
 internal/server/   routes, middleware, http.Server timeouts
-src/client/        React app: app/, api/, world/ (themes, isometric renderer, map data, earlier meadow scene),
+src/client/        React app: app/ (personal site and route boundary), api/, world/ (themes, town renderer, map data),
                    components/, content/, main.tsx, styles.css
 index.html         Vite entry page
 vite.config.ts     Vite, Tailwind, test and dev-proxy configuration
@@ -49,7 +49,7 @@ go run ./cmd/server        # terminal 1: Go API on http://localhost:8080
 npm run dev:client         # terminal 2: React on http://localhost:5173
 ```
 
-Open http://localhost:5173 to see the world. It fills the window; resize the window to see it refit. Move the pointer over the ground to see which tile is under it.
+Open http://localhost:5173 for the personal website. Visit http://localhost:5173/world to enter the full-window medieval town; resize it to see the town refit, and move the pointer over the ground to see which tile is under it.
 
 **Production-like** (one process, one origin):
 

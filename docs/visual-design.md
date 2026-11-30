@@ -1,13 +1,15 @@
 # Visual Design Specification — Mayn's World
 
 ## Design identity
-A cozy, immersive, explorable isometric miniature medieval town. The environment is the primary navigation interface, not a decorative background behind a conventional portfolio. The Three.js town's visual target is a handcrafted Golden-Hour diorama; pixel art remains available for interface accents and the legacy fallback, not as a constraint on the new world renderer.
+The root route is a personal website: clear, conventional navigation and readable content, expressed with a cozy illustrated pixel-art identity rather than a generic portfolio template. Pixelify Sans carries display typography; Press Start 2P is reserved for small labels. Use palette-driven colour, crisp pixel details, stepped borders and restrained ambient motion, with varied editorial layouts rather than repeating card containers. The medieval town remains a separate destination at `/world`, with a handcrafted Golden-Hour diorama visual target; pixel art remains available for interface accents and the legacy fallback, not as a constraint on the new world renderer.
 
 Reference: https://github.com/Mayn18/Beep-Bot
 Borrow the design philosophy: distinct themed worlds, ambient effects, reusable UI skins and saved preferences. Do not copy code or artwork without checking licenses. The license status of Beep-Bot's code and assets has not yet been checked.
 
 ## Navigation model
-The homepage opens into an explorable environment. Visitors select recognizable locations, objects, signs and landmarks to open website destinations.
+The root page (`/`) uses semantic section navigation for Home, About, Projects, Blog, Resume and Contact. A small globe portal at the bottom-right links to `/world` and clearly signals a separate environment.
+
+The `/world` route opens into the explorable medieval town. Visitors select recognizable locations, objects, signs and landmarks to open website destinations.
 
 Suggested mapping:
 - Central starting area: Home / introduction.

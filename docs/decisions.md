@@ -202,7 +202,7 @@ Trade-off: no linter means style and some bug classes are unchecked for now; the
 **Not yet decided:** the depth-sorting rule for buildings and other multi-tile objects, camera and zoom behaviour, how sprites are supplied (procedural, hand-made or generated), animation layers, and how the whole 80 x 60 map is cached for performance.
 
 ## ADR-017 — The isometric world is the full-window home page
-**Status:** Accepted.
+**Status:** Accepted at the time; the entry-point routing was superseded by ADR-027. The full-window town remains at `/world`.
 
 **Decision:** the home page is one canvas filling the browser window (`100vw x 100dvh`) and nothing else. The meadow scene, the "Where to?" destination index, the page header, footer and the centred narrow layout were removed from `App.tsx`. The visitor is meant to enter a world, not visit a page that contains a game preview.
 
@@ -373,4 +373,17 @@ bounded, so users can move the town out of the viewport.
 **Trade-offs:** the Three.js dependency adds a separately loaded renderer chunk and WebGL capability requirements. Procedural geometry and shadows need measured performance budgets; browser CPU timing does not measure GPU time. Fog, lighting, rain/snow and water highlights are stylized rather than physically accurate. Maintaining both renderers temporarily adds code, but protects the current experience while the diorama is reviewed.
 
 **Validation gates before making Three.js the default or removing Canvas:** compare full-map and close-up browser screenshots at representative desktop and mobile viewports; test all themes, selection/navigation, resize, touch, reduced motion, fallback and disposal; record draw calls, triangles, CPU frame timing and available memory; fix visual and functional regressions. Real-device mobile review remains outstanding where no reference device is available.
+
+## ADR-027 — Personal website at `/`, medieval town at `/world`
+**Status:** Accepted for the requested entry-point redesign.
+
+**Context:** The full-screen town was the only main entry point. The site now needs a conventional personal website with clear section navigation while retaining the town as a distinct, optional experience.
+
+**Decision:**
+- Render the personal website at `/` and keep the existing town at `/world`. Do not migrate or redesign the town renderer.
+- Use semantic in-page navigation for Home, About, Projects, Blog, Resume and Contact. Keep unavailable owner-specific content explicit as a placeholder rather than inventing biography, posts, resume details or contact information.
+- Add an unobtrusive globe portal linking to `/world`. Use the existing theme variables, self-hosted Pixelify Sans and Press Start 2P, original inline pixel artwork and restrained motion that respects `prefers-reduced-motion`.
+- Preserve town renderer query flags and hash-based destination selection within `/world`; leave the postponed pixel-treatment experiment untouched.
+
+**Trade-offs:** The section layout establishes the public-site presentation but does not implement project detail pages, blog publishing, resume downloads or a contact form. Those remain Phase 5 content work.
 

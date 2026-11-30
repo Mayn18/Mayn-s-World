@@ -13,8 +13,16 @@ import { DestinationPanel } from '../components/navigation/DestinationPanel';
 import { useSelectedDestination } from '../components/navigation/useSelectedDestination';
 import { rendererModeFromSearch } from '../world/rendererMode';
 import type { DestinationId } from '../content/destinations';
+import { PersonalSite } from './PersonalSite';
+import { isWorldRoute } from './route';
 
 export function App() {
+  return isWorldRoute(window.location.pathname)
+    ? <WorldExperience />
+    : <PersonalSite />;
+}
+
+function WorldExperience() {
   const ambientMotion = useAmbientMotion();
   const selectedDestination = useSelectedDestination();
   const theme = useSyncExternalStore(

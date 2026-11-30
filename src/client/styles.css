@@ -2,6 +2,7 @@
    origin (no third-party font host). Only the heading and label font is
    pixel-style; body text uses the system font for readability. */
 @import '@fontsource-variable/pixelify-sans/wght.css';
+@import '@fontsource/press-start-2p/400.css';
 
 /* Tailwind v4 is enabled by this single import; the Vite plugin does the rest. */
 @import 'tailwindcss';
@@ -35,9 +36,7 @@ html {
 
 body {
   margin: 0;
-  /* The page is one full-window world and never scrolls. Without this, 100vw
-     (which includes any scrollbar's width) could add a horizontal scrollbar. */
-  overflow: hidden;
+  overflow-x: hidden;
   /* Readable body font; the pixel font is opt-in with font-pixel. */
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
   line-height: 1.6;

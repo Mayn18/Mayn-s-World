@@ -1,7 +1,7 @@
 # Product Requirements — Mayn's World
 
 ## Product vision
-A personal website presented as a cozy, explorable miniature medieval world. The town uses a handcrafted Golden-Hour diorama style; pixel art remains an optional interface accent, not a constraint on the world renderer. It should feel distinctive and inviting while remaining useful to developers, recruiters and general visitors. It is not a conventional developer portfolio.
+A personal website with a cozy, illustrated pixel-art identity and a conventional, readable entry point. The root route (`/`) introduces the owner and links to About, Projects, Blog, Resume and Contact. The medieval town is preserved as a separate destination at `/world`; it is an invitation to explore, not a requirement for accessing the website's content. The town uses a handcrafted Golden-Hour diorama style; pixel art remains an optional interface accent, not a constraint on the world renderer. The site should feel distinctive and inviting while remaining useful to developers, recruiters and general visitors.
 
 ## Audiences and primary tasks
 Visitors should be able to:
@@ -25,7 +25,7 @@ Required sections:
 6. Contact form.
 7. GitHub/repository showcase.
 
-The home environment is the primary navigation interface. A map/destination index and accessible fallback navigation must always be available.
+The root website has visible, accessible section navigation. The separate `/world` route keeps its destination index and accessible fallback navigation; visitors never need to explore the town to reach website content.
 
 ### Admin experience
 Single administrator only:

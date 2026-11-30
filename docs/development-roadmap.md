@@ -50,9 +50,9 @@ Done (town render foundation, milestone 1):
 - Isometric projection, back-to-front drawing order, tile picking and a terrain painter, each with tests (ADR-016).
 - A 32 x 24 tile terrain patch with elevation, cliff faces, water and a tile-under-cursor readout.
 
-Done (full-viewport world, ADR-017):
-- The page is one full-window canvas (`100vw x 100dvh`). The terrain keeps its proportions, is centred and refits when the window resizes, on a sky background. The meadow scene and the destination index were removed from the page; their files and `content/destinations.ts` remain.
-- The temporary navigation gap at this milestone was later resolved: the current page has a DOM destination index and placeholder panels, alongside destination hitboxes in the Three.js preview.
+Done (full-viewport world, ADR-017; now served at `/world`):
+- The town route is one full-window canvas (`100vw x 100dvh`). The terrain keeps its proportions, is centred and refits when the window resizes, on a sky background. The meadow scene and the destination index were removed from the town page; their files and `content/destinations.ts` remain.
+- The temporary navigation gap at this milestone was later resolved: the `/world` route has a DOM destination index and placeholder panels, alongside destination hitboxes in the Three.js preview.
 
 Done (Milestone 2, ADR-018):
 - The complete 80 x 60 terrain: all six elevation levels, river, riverbanks, cliffs, castle bases, masonry retaining walls and grass slopes, drawn as a solid block that fits the window. Roads, ramps, stairs and bridges were loaded and tested here and are drawn in the next entry.
@@ -87,7 +87,7 @@ Remaining:
 - Optional avatar and movement.
 - Owner review of the art and layout, and a check on real phones and tablets.
 
-Acceptance: visitors can reach every core destination without avatar movement. Met for navigation to the placeholder panels; the phase stays open until the owner has reviewed it.
+Acceptance: visitors can reach every core destination without avatar movement. Met for navigation to the placeholder panels at `/world`; the phase stays open until the owner has reviewed it.
 
 ## Phase 4 — UI skins and theme engine (in progress)
 Done (frontend visual foundation):
@@ -103,6 +103,7 @@ Remaining:
 Acceptance: themes change presentation without changing functionality.
 
 ## Phase 5 — Public content
+- The root route (`/`) has a responsive personal-site shell with About, Projects, Blog, Resume and Contact sections; the town remains at `/world`. Owner-specific biography, writing, resume and contact details are intentionally still placeholders.
 - Home and About.
 - Projects list/detail.
 - Blog list/article pages.
