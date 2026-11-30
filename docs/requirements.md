@@ -1,7 +1,7 @@
 # Product Requirements — Mayn's World
 
 ## Product vision
-A personal website presented as a cozy, explorable pixel-art world. It should feel distinctive and inviting while remaining useful to developers, recruiters and general visitors. It is not a conventional developer portfolio.
+A personal website presented as a cozy, explorable miniature medieval world. The town uses a handcrafted Golden-Hour diorama style; pixel art remains an optional interface accent, not a constraint on the world renderer. It should feel distinctive and inviting while remaining useful to developers, recruiters and general visitors. It is not a conventional developer portfolio.
 
 ## Audiences and primary tasks
 Visitors should be able to:

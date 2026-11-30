@@ -42,7 +42,7 @@ Done (frontend visual foundation):
 - Clickable destinations: the cabin (About), notice board (Projects), mailbox (Contact) and signpost planks (Blog, Resume, GitHub). Each opens a placeholder panel; GitHub opens the owner's profile in a new tab.
 - Destination index: a plain `<nav>` list of all six destinations.
 - Keyboard and touch navigation, visible focus rings, descriptive labels, a skip link and landmarks.
-- Responsive layout: interactive scene from 720px wide; below that the scene is a scenic banner and the index becomes large touch cards.
+- Original Meadow prototype layout: interactive scene from 720px wide; below that the scene is a scenic banner and the index becomes large touch cards. The current town instead uses a full-viewport renderer with DOM controls.
 - Ambient motion (drifting clouds, swaying flowers) with an in-page switch, a saved preference and `prefers-reduced-motion` support.
 
 Done (town render foundation, milestone 1):
@@ -52,7 +52,7 @@ Done (town render foundation, milestone 1):
 
 Done (full-viewport world, ADR-017):
 - The page is one full-window canvas (`100vw x 100dvh`). The terrain keeps its proportions, is centred and refits when the window resizes, on a sky background. The meadow scene and the destination index were removed from the page; their files and `content/destinations.ts` remain.
-- Known interim gap: there is no navigation UI until destinations become buildings, so the accessible-navigation invariant is not met on the home page for now. It must be restored when the six destination buildings are added.
+- The temporary navigation gap at this milestone was later resolved: the current page has a DOM destination index and placeholder panels, alongside destination hitboxes in the Three.js preview.
 
 Done (Milestone 2, ADR-018):
 - The complete 80 x 60 terrain: all six elevation levels, river, riverbanks, cliffs, castle bases, masonry retaining walls and grass slopes, drawn as a solid block that fits the window. Roads, ramps, stairs and bridges were loaded and tested here and are drawn in the next entry.
@@ -63,11 +63,24 @@ Done (Milestone 3 and its art-direction correction, ADR-019):
 - Waiting on the owner's approval of this look before any building artwork is started.
 
 Done (Milestone 4, town art: castle, buildings, vegetation and props, ADR-020):
-- All 96 building footprints are drawn with designed looks: round-tower castle, six destination buildings, houses, shops, farm and harbour buildings, windmill, fountain, stalls and bandstand.
+- At that milestone, all 96 building footprints were drawn with designed looks: round-tower castle, six destination buildings, houses, shops, farm and harbour buildings, windmill, fountain, stalls and bandstand.
 - A decor layer adds forests, lawn trees, fences, crop fields, garden beds, props, boats, sheep and villagers.
 - Not yet: waterfall and mill race, animation, destination links, cached drawing.
 
-Remaining for the town: selectable destination buildings; ambient life. Camera zoom and mouse-drag panning are implemented in ADR-022. The unused meadow files stay until they are deleted deliberately.
+Three.js renderer preview (ADR-026; opt-in with `?renderer=three`):
+- A renderer-independent model adapts the validated 80 x 60 map, terrain, roads, building appearance recipes and deterministic decor; Three.js does not read `layout.json`.
+- Procedural terrain, road, water, building and prop meshes preserve existing map coordinates. Static geometry is merged with indexed topology retained; repeated plants and props use instancing.
+- Six themes update scene lighting, shadows, fog, material colors and weather/ambient effects. The scene includes animated figures, animals, windmills and water highlights.
+- The imperative renderer supports an orthographic camera, mouse/touch pan and zoom, destination hitboxes, responsive resize, reduced motion, render-on-demand and disposal. Text/navigation remain in the DOM.
+- The Three.js module is lazy-loaded only for the query flag. The existing Canvas renderer remains the default and runtime fallback.
+- Development instrumentation reports draw calls, triangles, geometry/texture counts, CPU render timing and available browser heap size.
+
+Remaining for the renderer migration:
+- Review full-town and close-up visuals across all six themes; current work is an implementation preview, not final owner-approved art.
+- Validate on a representative physical mobile device, and measure GPU time and memory where browser tooling supports it. Current browser timings are CPU-side only.
+- Keep Canvas until visual, interaction and performance acceptance gates pass. Do not remove legacy meadow or Canvas files as part of this migration.
+
+Camera zoom and mouse-drag panning were implemented earlier in ADR-022. The unused meadow files stay until they are deleted deliberately.
 
 Remaining:
 - Real destination pages (Phase 5). Until then each destination shows a placeholder panel and nothing else.
@@ -76,11 +89,11 @@ Remaining:
 
 Acceptance: visitors can reach every core destination without avatar movement. Met for navigation to the placeholder panels; the phase stays open until the owner has reviewed it.
 
-## Phase 4 — Pixel UI and theme engine (in progress)
+## Phase 4 — UI skins and theme engine (in progress)
 Done (frontend visual foundation):
 - Centralized theme registry (`src/client/world/themes.ts`): six complete palettes become CSS variables, with contrast and validity tests. Daytime Meadow remains the visual baseline.
 - Theme selector with all six themes, keyboard and touch-friendly native controls, and saved preference restoration with a safe default fallback.
-- Instant C5 theme switching: the current flattened cache is invalidated and rebuilt; no separate theme cache or transition animation is introduced.
+- Theme switching updates the Canvas cache or the Three.js materials, lights and atmosphere; no per-theme world copy is maintained.
 - Reusable pixel UI: `PixelSprite`, `PixelPanel`, and the `pixel-button` and `pixel-card` styles.
 - A self-hosted pixel heading font.
 

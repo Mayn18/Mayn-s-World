@@ -1,10 +1,10 @@
 # Visual Design Specification — Mayn's World
 
 ## Design identity
-A cozy, immersive, explorable pixel-art world. The environment is the primary navigation interface, not a decorative background behind a conventional portfolio.
+A cozy, immersive, explorable isometric miniature medieval town. The environment is the primary navigation interface, not a decorative background behind a conventional portfolio. The Three.js town's visual target is a handcrafted Golden-Hour diorama; pixel art remains available for interface accents and the legacy fallback, not as a constraint on the new world renderer.
 
 Reference: https://github.com/Mayn18/Beep-Bot
-Borrow the design philosophy: distinct themed worlds, pixel-art atmosphere, ambient effects, reusable UI skins, smooth transitions and saved preferences. Do not copy code or artwork without checking licenses. The license status of Beep-Bot's code and assets has not yet been checked.
+Borrow the design philosophy: distinct themed worlds, ambient effects, reusable UI skins and saved preferences. Do not copy code or artwork without checking licenses. The license status of Beep-Bot's code and assets has not yet been checked.
 
 ## Navigation model
 The homepage opens into an explorable environment. Visitors select recognizable locations, objects, signs and landmarks to open website destinations.
@@ -33,29 +33,29 @@ An optional pixel-art avatar may idle, walk between destinations and react to in
 5. Enchanted Forest — magical forest, subtle glowing details.
 6. Snowy Cabin — winter landscape and warm interior lighting.
 
-Each theme defines environment, palette, UI surfaces/borders, typography treatment, ambient effects and lighting. Use one centralized theme registry. Switching themes changes presentation only, never content or functionality.
+Each theme defines environment, palette, UI surfaces/borders, typography treatment, ambient effects and world lighting. The Three.js renderer uses actual scene lights, shadows and theme-specific effects. Use one centralized theme registry. Switching themes changes presentation only, never content or functionality.
 
 Build one polished environment first. Architect for all six; do not deliver six incomplete scenes.
 
 ## Art direction for the town
-- Follow the supplied Stage 2 reference images in `reference-art/`: detailed, crisp isometric pixel art with a consistent pixel grid and a warm, controlled palette.
-- Light comes from the upper left; south-facing surfaces are lit and east-facing surfaces are shaded. Dark pixel outlines, stepped silhouettes and distinct material colours make forms readable.
-- Detail is hand-placed and purposeful: masonry courses, timber framing, roof shingles, paving joints, foliage clusters and water highlights. Do not use random noise, checkerboard fill or indiscriminate speckle.
-- Buildings have recognizable silhouettes, material transitions, eaves, ridges, chimneys, framed windows and doors. Their architecture varies by family and district.
-- Roads and public spaces use legible cobbles, borders and intentional props. Water and vegetation use the reference's clear, layered pixel shapes.
-- The open background around the town uses a soft daylight-blue gradient, kept separate from terrain and water colours.
-- The Stage 2 images define the art style, not the current geography. The current `layout.json` and its positions remain authoritative.
-- See ADR-024 for the approved redesign and rendering constraints.
+- Target a handcrafted Golden-Hour Medieval Diorama: clean, readable isometric forms, a restrained warm palette and a fixed orthographic camera. Avoid generic low-poly game styling and photorealism.
+- Use procedural geometry and materials for varied timber-frame houses, roof families, the castle, cathedral, roads, vegetation and props. Reuse the deterministic building appearance recipes where practical; do not make the town a collection of plain primitive boxes.
+- Add detail through silhouette, material transitions, eaves, ridges, chimneys, framed windows, paving and clustered foliage. Keep lawns open and vegetation dense only in the existing forest zones.
+- Use real Three.js lighting and shadow maps, with theme-specific fog and restrained ambient effects. Water movement and highlights are stylized; do not claim physically accurate reflections, global illumination or ray tracing.
+- Avoid procedural noise, checkerboards, indiscriminate speckle, AI-generated artwork and downloaded asset packs.
+- Keep the open sky separate from terrain and water. Theme changes should alter lighting and atmosphere, not only the background.
+- `layout.json`, terrain elevations, roads, districts, building footprints and deterministic placements remain authoritative. This is a renderer/art-direction migration, not a map redesign.
+- ADR-026 supersedes the Stage 2 pixel-art treatment in ADR-024 for the Three.js renderer. The original Canvas town remains available as a default/fallback during validation.
 
 ## Rendering and interaction
-- Use Canvas or CSS for atmosphere where appropriate.
+- Use the imperative Three.js renderer for the 3D town; keep the existing Canvas 2D renderer as the default/fallback until validation gates pass. Do not use React Three Fiber.
 - Keep actual text, links, forms, buttons and content in semantic DOM.
 - Do not render the entire site as one canvas.
-- Use reusable pixel-art panels, buttons, labels, tooltips and modals.
+- Reuse the existing pixel-art panels, buttons, labels, tooltips and modals for interface chrome where they remain legible.
 - Use crossfades for theme changes when motion is enabled.
 - Save theme and preference settings locally.
-- Self-host fonts and assets.
-- Use original or properly licensed artwork.
+- Lazy-load the Three.js renderer so the default Canvas path does not pay its initial bundle cost.
+- Use procedural original geometry/materials and properly licensed fonts; do not add third-party art packs.
 
 ## Content presentation
 Opening a destination should reveal a readable website page or panel. Long-form content must not be squeezed into tiny speech bubbles.
@@ -97,8 +97,8 @@ Use pixel fonts selectively for headings, labels and decorative elements. Use a 
 ## Explicit exclusions
 No combat, inventory, character stats, unrelated quests, multiplayer, complex physics, mandatory character movement or decorative interaction that makes navigation harder.
 
-## The built town (ADR-020)
-The town now follows the Stage 2 v2 aerial: a castle on the northern hill with round towers and cone roofs, a market square with a fountain and four striped stalls, terraces of varied houses in the west, a wharf and boats on the river, farmland, pasture and a windmill in the south-east, and forests framing the north, north-east and west. Reference screenshots of the build are in `docs/screenshots/`.
+## The built town (ADR-020, ADR-021, ADR-025, ADR-026)
+The authoritative map has a castle on the northern hill with round towers and cone roofs, a market square with a fountain and four striped stalls, terraces of houses in the west, a wharf and boats on the river, farmland, pasture and a windmill in the south-east, forests framing the north, north-east and west, and six destination buildings. The Three.js renderer preserves these placements and terrain. Existing Canvas/reference screenshots in `docs/screenshots/` document earlier milestones, not the new Three.js visual target.
 
-Rules for adding to it: architectural variety comes from silhouette, roof shape and colour, floors, wall material, chimneys and one or two details, never from texture. Keep lawns open: trees are sparse on town lawns and dense only in the forest zones. Everything is lit from the upper left and its shadow falls to the lower right.
+Rules for adding to it: architectural variety comes from silhouette, roof shape, floors, wall material, chimneys and deliberate details. Keep lawns open: trees are sparse on town lawns and dense only in the forest zones. Keep surface detail restrained and lighting coherent with each theme. Do not edit the map or add noise to imitate texture.
 

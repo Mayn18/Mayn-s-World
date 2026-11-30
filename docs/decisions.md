@@ -169,7 +169,7 @@ Trade-off: no linter means style and some bug classes are unchecked for now; the
 **Not yet decided:** theme switching and persistence (Phase 4), the real routing approach (Phase 5), whether the optional avatar uses sprites in the same format.
 
 ## ADR-016 — Canvas 2D for the isometric world-rendering layer
-**Status:** Accepted.
+**Status:** Accepted historically; superseded by ADR-026 for the Three.js renderer. The Canvas implementation remains the default and fallback for now.
 
 **Relationship to ADR-015:** ADR-015 drew the meadow as inline SVG and rejected a canvas. That was right for a scene of about thirty sprites. It does not scale to the approved town: an 80 x 60 tile map is 4,800 tiles before buildings, trees, props and ambient animation, and an SVG document with that many nodes is slow to build, style and animate. ADR-016 therefore replaces the SVG choice **for the world layer only**. The rest of ADR-015 is unchanged: colours by name from the theme registry, real DOM links and a permanent destination index, hash navigation, CSS-only interface motion, and the self-hosted pixel font. The meadow files are not modified by this ADR (ADR-017 later removed the meadow from the page).
 
@@ -322,7 +322,7 @@ bounding how far the world can be enlarged on small and large displays alike. Pa
 bounded, so users can move the town out of the viewport.
 
 ## ADR-023 — Cache the static town for camera redraws
-**Status:** Accepted (branch `feat/town-world-redesign`).
+**Status:** Accepted for the retained `TownCanvas` renderer; this cache decision does not apply to the Three.js scene.
 
 **Context:** panning or zooming repainted all 4,800 terrain tiles and every building and decor item, although the town itself does not move. A local browser profile at 1024 x 768 reported roughly 185,000 Canvas 2D calls per redraw. With only animation-frame timing instrumentation, zoom redraws took 136–156 ms and a pan redraw took 281 ms; runs that also wrapped Canvas methods took 269–366 ms, so those call-count timings include instrumentation overhead.
 
@@ -331,7 +331,7 @@ bounded, so users can move the town out of the viewport.
 **Trade-offs:** an upgrade temporarily retains both the old and new full-world bitmaps, and the 64 MiB cap can require some upscaling on very high-DPR or large displays. The old cache remains visible while an upgrade is prepared, so there is no blank frame; the painter is split into contiguous depth-ordered batches to keep individual main-thread tasks short. The world is static today. Future animated or otherwise dynamic elements should use a separate layer or an explicit cache invalidation rather than repainting the full town during camera movement.
 
 ## ADR-024 — Stage 2 pixel-art treatment on the current town geography
-**Status:** Accepted on `feat/town-world-redesign`.
+**Status:** Accepted historically; superseded by ADR-026 for the Three.js town's visual treatment. The Canvas renderer retains its pixel-art implementation.
 
 **Context:** the owner supplied seven Stage 2 reference images in `docs/reference-art/` and authorized them to supersede the flat-shaded rendering direction in ADR-019. The current redesigned map, including its castle hill, roads, river and destination footprints, remains authoritative and is not the Stage 2 reference geography.
 
@@ -355,4 +355,22 @@ bounded, so users can move the town out of the viewport.
 - Use a dedicated pixel-art cathedral painter with a long stone nave, slate roof, stained-glass windows, buttresses, arched south entrance, steps and a tall rear bell tower.
 
 **Validation:** tests check the changed building count, footprint overlaps, road clearance and the continuous path from the cathedral door to Cottage Road. Review the full-town overview and close-up, then run typecheck, tests and production build.
+
+## ADR-026 — Progressive Three.js renderer for the medieval town
+**Status:** Accepted; opt-in implementation and validation in progress.
+
+**Context:** the owner approved replacing the town's Canvas 2D visual direction with a Golden-Hour Medieval Diorama, while preserving the valuable 80 x 60 map and its deterministic placement. The Three.js architecture audit recommended an imperative renderer boundary, renderer-independent world data, progressive rollout and retaining the known-good Canvas renderer until the new scene is validated.
+
+**Decision:**
+- Use Three.js directly, not React Three Fiber. `mountWorld(canvas, options)` owns the renderer lifecycle and exposes disposal, theme/motion controls, destination focus/selection and render statistics. React continues to own the application shell, semantic navigation, controls and content.
+- Build the Three.js scene from `townModel.ts`, which adapts the validated terrain, road, building, appearance-recipe and decor data. The renderer never reads `layout.json`; map geometry, elevation, destinations and deterministic placements stay unchanged.
+- Generate the diorama from procedural geometry and materials. Use a fixed-azimuth orthographic camera, merged static meshes with topology preserved, instanced repeated scenery, theme-controlled lighting/shadows and restrained atmospheric effects. Do not add downloaded or AI-generated art, or describe stylized water highlights as physically accurate reflections.
+- Support all six existing themes, responsive resize, mouse/touch pan and zoom, destination hitbox selection, reduced motion and render-on-demand. Keep all navigation text and fallback controls in the DOM.
+- Dynamically load the Three.js renderer only when `?renderer=three` is requested. Keep Canvas as the normal default and as the runtime fallback until visual, functional and performance validation is complete. Do not remove the legacy renderer in this migration.
+
+**Supersedes:** ADR-016's Canvas-only implementation choice and ADR-024's pixel-art treatment for the town rendered by Three.js. Those decisions remain historical; ADR-016's separation of rendering from application/navigation and ADR-024/ADR-025's geography constraints remain in force. ADR-023's cache continues to describe only the Canvas path.
+
+**Trade-offs:** the Three.js dependency adds a separately loaded renderer chunk and WebGL capability requirements. Procedural geometry and shadows need measured performance budgets; browser CPU timing does not measure GPU time. Fog, lighting, rain/snow and water highlights are stylized rather than physically accurate. Maintaining both renderers temporarily adds code, but protects the current experience while the diorama is reviewed.
+
+**Validation gates before making Three.js the default or removing Canvas:** compare full-map and close-up browser screenshots at representative desktop and mobile viewports; test all themes, selection/navigation, resize, touch, reduced motion, fallback and disposal; record draw calls, triangles, CPU frame timing and available memory; fix visual and functional regressions. Real-device mobile review remains outstanding where no reference device is available.
 
