@@ -388,3 +388,32 @@ bounded, so users can move the town out of the viewport.
 
 **Trade-offs:** The personal pages establish the public-site presentation but do not implement project detail pages, blog publishing, resume downloads or a contact form. Those remain Phase 5 content work.
 
+
+## ADR-028 — Home page as a small explorable scene
+**Status:** Proposed.
+
+**Context:** The ADR-027 home page was a conventional hero (large heading, intro, static illustration, link row). It said little about its owner and used none of the Beep-Bot surface language (chunky pixel borders, hard shadows, ambient layers).
+
+**Decision:**
+- Replace the static illustration with `HomeScene`: an inline SVG meadow whose objects are real links, mirroring the town's own signs (cabin = About, notice board = Projects, signpost = Blog, mailbox = Contact). The header navigation and the "If you're new here" links remain as the plain fallback.
+- The globe portal to `/world` becomes an object in the scene on the home page. On every other page the fixed corner globe is unchanged.
+- The scene is painted with an existing palette chosen from the visitor's own clock (dawn and dusk: Sunset Dream, day: Daytime Meadow, night: Cozy Night). The palette is applied to the scene element only, so the page's light/dark mode and the town's active theme are unaffected. `?sky=dawn|day|dusk|night` pins a phase for previewing.
+- Personal copy that only the owner can supply lives in `src/client/content/profile.ts` as pinned notes. The list renders nothing when empty. No biography, hobby or achievement is invented.
+- Motion is limited to transform and opacity and is removed under `prefers-reduced-motion`.
+
+**Trade-offs:** The scene's hit areas are percentages of a fixed 480 x 320 picture, so artwork changes must keep `HomeScene.tsx`'s `box()` values in step. On touch devices object names are always visible (there is no hover); on narrow pictures they are staggered to avoid overlap.
+
+## ADR-029 — The personal pages are a field notebook
+**Status:** Proposed.
+
+**Context:** Even with ADR-028's scene, the pages after the home page were interchangeable (heading, lead, link) and the site said little that only its owner could say. Research into indie-web and digital-garden sites is summarised in `docs/personal-site-direction.md`.
+
+**Decision:**
+- Every personal page is a spread: a left rail (folio, kind of page, dates, status) and a reading column. Cards and equal grids are not used.
+- The home page gains a workshop log and a table of contents with folio numbers. The workshop log is real history taken from the repositories, kept in `src/client/content/logbook.ts`. Projects carry a growth stage (seedling, budding, evergreen) in `content/projects.ts`.
+- Every page ends with previous and next links ("turn the page"). The trail wraps. `/colophon` is added as an extra page reached from the footer, containing only facts from the repository.
+- The Blog page is called Notebook in navigation and keeps the `/blog` path. It shows the workshop log until there are notes.
+- Personal content that only the owner can supply is in `content/profile.ts` and renders nothing until filled.
+- Reading text uses the system serif and dates use monospace. No new dependencies or font files.
+
+**Trade-offs:** Log entries are written neutrally from commit history and ADR titles; the owner should rewrite them in their own voice. Growth stages are a judgement call that currently defaults to "budding" for both projects. The colophon's statement that no analytics or third-party scripts run is true now and must be revisited when Phase 7 adds analytics.

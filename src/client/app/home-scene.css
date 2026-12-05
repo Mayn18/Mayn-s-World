@@ -1,0 +1,326 @@
+/* The home-page picture. Colours come from the theme variables the component
+   writes onto .home-scene, so this file never contains a colour value. Motion
+   is limited to transform and opacity, and is switched off for visitors who ask
+   for reduced motion (bottom of the file). */
+
+.home-scene {
+  position: relative;
+  width: min(100%, 580px);
+  margin: 0 0 0 auto;
+  padding: 10px 10px 14px;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  /* Notched pixel corners and a hard drop shadow, as on .pixel-panel. */
+  box-shadow:
+    0 -4px 0 0 var(--c-border),
+    0 4px 0 0 var(--c-border),
+    -4px 0 0 0 var(--c-border),
+    4px 0 0 0 var(--c-border),
+    0 11px 0 0 var(--c-border);
+  transform: rotate(1.2deg);
+}
+
+/* A strip of tape, so the picture looks pinned to the page rather than boxed. */
+.home-scene::before {
+  position: absolute;
+  z-index: 2;
+  top: -13px;
+  left: 30%;
+  width: 54px;
+  height: 16px;
+  background: var(--c-plank);
+  box-shadow: 0 0 0 2px var(--c-border);
+  content: '';
+  opacity: 0.92;
+  transform: rotate(-4deg);
+}
+
+.home-scene__stage {
+  position: relative;
+  aspect-ratio: 480 / 320;
+  overflow: hidden;
+  background: var(--c-sky-mid);
+}
+
+.home-scene__stage svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.home-scene figcaption {
+  padding-top: 11px;
+  font-family: 'Pixelify Sans Variable', ui-monospace, monospace;
+  font-size: 0.86rem;
+  color: var(--c-ink-muted);
+  text-align: right;
+}
+
+/* ---- Time of day --------------------------------------------------------- */
+
+.scene-moon,
+.scene-star,
+.scene-glow {
+  display: none;
+}
+
+.home-scene[data-phase='night'] .scene-sun,
+.home-scene[data-phase='dusk'] .scene-sun {
+  display: none;
+}
+
+.home-scene[data-phase='night'] .scene-moon,
+.home-scene[data-phase='night'] .scene-star,
+.home-scene[data-phase='night'] .scene-glow,
+.home-scene[data-phase='dusk'] .scene-glow {
+  display: inline;
+}
+
+.home-scene[data-phase='night'] .scene-window,
+.home-scene[data-phase='dusk'] .scene-window {
+  fill: var(--c-flower-yellow);
+}
+
+.home-scene[data-phase='night'] .scene-cloud {
+  opacity: 0.35;
+}
+
+.scene-glow {
+  opacity: 0.22;
+}
+
+/* ---- Ambient motion ------------------------------------------------------ */
+
+.scene-cloud {
+  animation: scene-drift 150s steps(150, end) infinite;
+}
+
+.scene-cloud--a {
+  animation-delay: -40s;
+}
+
+.scene-cloud--b {
+  animation-duration: 210s;
+  animation-timing-function: steps(150, end);
+  animation-delay: -150s;
+}
+
+@keyframes scene-drift {
+  from { transform: translateX(-70px); }
+  to { transform: translateX(520px); }
+}
+
+.scene-smoke {
+  opacity: 0;
+  animation: scene-smoke 7.2s steps(9, end) infinite;
+}
+
+@keyframes scene-smoke {
+  0% { opacity: 0; transform: translate(0, 0); }
+  15% { opacity: 0.8; }
+  100% { opacity: 0; transform: translate(10px, -34px); }
+}
+
+.scene-star {
+  animation: scene-twinkle 3.6s steps(2, end) infinite;
+}
+
+@keyframes scene-twinkle {
+  0%, 70%, 100% { opacity: 1; }
+  80% { opacity: 0.25; }
+}
+
+/* The globe turns one full revolution (40 units) every 14 seconds, in pixel steps. */
+.scene-globe-land {
+  animation: scene-turn 14s steps(10, end) infinite;
+}
+
+@keyframes scene-turn {
+  from { transform: translateX(0); }
+  to { transform: translateX(-40px); }
+}
+
+.scene-globe-ring {
+  opacity: 0;
+  transition: opacity 120ms steps(2, end);
+}
+
+/* ---- Clickable objects --------------------------------------------------- */
+
+.home-scene__places {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  /* The layer itself must not catch clicks meant for the sun button beneath. */
+  pointer-events: none;
+}
+
+.home-scene__places li {
+  position: absolute;
+}
+
+.home-scene__places a {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: auto;
+  color: var(--c-ink);
+  text-decoration: none;
+}
+
+/* Selection frame, like the cursor in a small game. */
+.home-scene__places a:hover {
+  outline: 2px dashed var(--c-accent);
+  outline-offset: 2px;
+}
+
+.home-scene__places a:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--c-focus-contrast),
+    0 0 0 5px var(--c-focus);
+}
+
+.home-scene__label {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  padding: 3px 8px 4px;
+  color: var(--c-plank-ink);
+  background: var(--c-plank);
+  box-shadow:
+    0 -2px 0 0 var(--c-border),
+    0 2px 0 0 var(--c-border),
+    -2px 0 0 0 var(--c-border),
+    2px 0 0 0 var(--c-border);
+  font-family: 'Pixelify Sans Variable', ui-monospace, monospace;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition: opacity 120ms steps(2, end), transform 120ms steps(2, end);
+}
+
+.home-scene__label--end {
+  right: -4px;
+  left: auto;
+  transform: translate(0, 4px);
+}
+
+.home-scene__places a:is(:hover, :focus-visible) .home-scene__label {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.home-scene__places a:is(:hover, :focus-visible) .home-scene__label--end {
+  transform: translate(0, 0);
+}
+
+.home-scene__places li:last-child a:is(:hover, :focus-visible) {
+  outline: none;
+}
+
+.home-scene:has(.home-scene__places li:last-child a:is(:hover, :focus-visible)) .scene-globe-ring {
+  opacity: 0.9;
+}
+
+/* No hover on touch screens, so the names stay visible there. Every other name
+   sits a little higher so neighbours on a narrow picture do not overlap. */
+@media (hover: none) {
+  .home-scene__label {
+    padding: 2px 5px 3px;
+    font-size: 0.7rem;
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  /* The globe's name goes below the table, clear of the mailbox's name. */
+  .home-scene__label--end {
+    top: calc(100% + 4px);
+    bottom: auto;
+    transform: translate(0, 0);
+  }
+
+  .home-scene__long {
+    display: none;
+  }
+
+  /* Three heights, so neighbouring names never share a line. */
+  .home-scene__places li:nth-child(2) .home-scene__label {
+    bottom: calc(100% + 26px);
+  }
+
+  .home-scene__places li:nth-child(3) .home-scene__label {
+    bottom: calc(100% + 48px);
+  }
+
+  /* The sun is found by tapping it; its name would only add clutter here. */
+  .home-scene__sky .home-scene__label {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-scene {
+    width: min(100%, 440px);
+    margin: 0 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-cloud,
+  .scene-smoke,
+  .scene-star,
+  .scene-globe-land {
+    animation: none;
+  }
+
+  .scene-smoke {
+    opacity: 0.55;
+  }
+
+  .scene-cloud--a {
+    transform: translateX(110px);
+  }
+
+  .scene-cloud--b {
+    transform: translateX(330px);
+  }
+
+  .home-scene__label {
+    transition: none;
+  }
+}
+
+/* ---- The sun and moon, as a button -------------------------------------------- */
+
+.home-scene__sky {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  color: var(--c-ink);
+  background: transparent;
+  cursor: pointer;
+}
+
+.home-scene__sky:hover {
+  outline: 2px dashed var(--c-accent);
+  outline-offset: 2px;
+}
+
+.home-scene__sky:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--c-focus-contrast),
+    0 0 0 5px var(--c-focus);
+}
+
+.home-scene__sky:is(:hover, :focus-visible) .home-scene__label {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
